@@ -1,0 +1,4 @@
+@EndUserText.label: 'EWAY BILL PRINT DETAILS'
+define service ZSD_EWAYBILLPRINT2 {
+  expose ZC_EWAYBILLPRINT;
+}

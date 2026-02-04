@@ -1,0 +1,167 @@
+@Metadata.layer: #CORE
+
+@UI:{
+    headerInfo:{
+        typeName: 'E-Way Bill Print',
+        typeNamePlural: 'E-Way Bill Prints'
+    },
+    presentationVariant: [{
+        sortOrder: [{
+            by: 'EgenDat',
+            direction: #DESC
+        }]
+    }]
+}
+annotate entity ZC_EWAYBILLPRINT with
+{
+  /* ================= Header Facet ================= */
+  @UI.facet: [
+    {
+      id       : 'Header',
+      purpose  : #STANDARD,
+      type     : #IDENTIFICATION_REFERENCE,
+      label    : 'E-Way Bill Details',
+      position : 10
+    }
+  ]
+
+  /* ================= Key / Header Fields ================= */
+
+
+  @UI: {
+    lineItem: [{ position: 10 }, { type: #FOR_ACTION , dataAction: 'ZPRINT', label: 'Generate Print'}],
+    identification: [{ position: 10 }],
+    selectionField: [{ position: 10 }]
+  }
+  Bukrs;
+
+  @UI.dataPoint: { qualifier: 'IrnStatus', title: 'Status' }
+  @EndUserText.label: 'E-Waybill Status'
+  @UI: { lineItem:[{ position: 9, criticality: 'Criticality', importance: #HIGH }],
+    selectionField: [{ position: 9 }] }
+  @Search.defaultSearchElement: true
+  IrnStatus1;
+
+  @UI: {
+    lineItem: [{ position: 20 }],
+    identification: [{ position: 20 }],
+    selectionField: [{ position: 20 }]
+  }
+  Docno;
+
+  @UI: {
+    lineItem: [{ position: 30 }],
+    identification: [{ position: 30 }],
+    selectionField: [{ position: 30 }]
+  }
+  DocType;
+
+  @UI: {
+    lineItem: [{ position: 40 }],
+    identification: [{ position: 40 }],
+    selectionField: [{ position: 40 }]
+  }
+  Gjahr;
+
+  @UI: {
+    lineItem: [{ position: 50 }],
+    identification: [{ position: 50 }],
+    selectionField: [{ position: 50 }]
+  }
+  Ebillno;
+
+  /* ================= Validity & Status ================= */
+
+  @UI: {
+    lineItem: [{ position: 60 }],
+    identification: [{ position: 60 }],
+    selectionField: [{ position: 60 }]
+  }
+  Status;
+
+  @UI: {
+    lineItem: [{ position: 70 }],
+    identification: [{ position: 70 }]
+  }
+  EgenDat;
+
+  //  @UI: {
+  //    lineItem: [{ position: 80 }],
+  //    identification: [{ position: 80 }]
+  //  }
+  //  egentime;
+  //
+  //  @UI: {
+  //    lineItem: [{ position: 90 }],
+  //    identification: [{ position: 90 }]
+  //  }
+  //  Vdfmdate;
+  //
+  //  @UI: {
+  //    lineItem: [{ position: 100 }],
+  //    identification: [{ position: 100 }]
+  //  }
+  //  vdtodate;
+
+  /* ================= Cancellation ================= */
+
+  @UI: {
+    identification: [{ position: 110 }]
+  }
+  EcanDat;
+
+  @UI: {
+    identification: [{ position: 120 }]
+  }
+  EcanTime;
+
+  /* ================= Audit Fields ================= */
+
+  @UI: {
+    identification: [{ position: 130 }]
+  }
+  Ernam;
+
+  @UI: {
+    identification: [{ position: 140 }]
+  }
+  Erdat;
+
+  @UI: {
+    identification: [{ position: 150 }]
+  }
+  Aenam;
+
+  @UI: {
+    identification: [{ position: 160 }]
+  }
+  Aedat;
+
+  @UI: {
+  identification: [{ position: 160 }]
+  }
+  Plant;
+
+  @UI: {
+  identification: [{ position: 160 }]
+  }
+  Gstin;
+
+  /* ================= Hidden Base64 ================= */
+
+  //  @UI.hidden: true
+  //  Base643;
+
+  /* ================= Optional Print Action ================= */
+  /*
+  @UI: {
+    lineItem: [{
+      position: 5,
+      type: #FOR_ACTION,
+      dataAction: 'ZPRINT',
+      label: 'Print E-Way Bill'
+    }]
+  }
+  Ebillno;
+  */
+}

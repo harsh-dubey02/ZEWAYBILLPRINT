@@ -1,0 +1,27 @@
+managed implementation in class zbp_i_ewaybillprint unique;
+strict ( 2 );
+
+define behavior for ZI_EWAYBILLPRINT //alias <alias_name>
+//persistent table <???>
+with unmanaged save
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  create ( authorization : global );
+  update;
+  delete;
+  field ( readonly ) Bukrs, Docno, DocType, Gjahr, Ebillno;
+
+  action ( features : instance ) ZPRINT result [1] $self;
+  mapping for zewaybillprint
+    {
+      Bukrs   = bukrs;
+      Docno   = docno;
+      DocType = doc_type;
+      Gjahr   = gjahr;
+      Ebillno = ebillno;
+//      Base643 = base64_3;
+    }
+
+}
